@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-anime: "Bangers", cursive;
+  --color-accent: var(--accent);
+}
+
+:root {
+  --bg: #0a0a0a;
+  --fg: #ffffff;
+  --accent: #ff0055;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+}
+
+.anime-text {
+  font-family: var(--font-anime);
+  letter-spacing: 0.1em;
+  text-shadow: 4px 4px 0px var(--accent), -2px -2px 0px #000;
+  transform: skewX(-10deg);
+  animation: anime-glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes anime-glow {
+  from {
+    text-shadow: 4px 4px 0px var(--accent), -2px -2px 0px #000;
+  }
+  to {
+    text-shadow: 8px 8px 15px var(--accent), -2px -2px 0px #000;
+  }
+}
+
+.anime-card {
+  border: 2px solid #fff;
+  box-shadow: 8px 8px 0px #fff;
+  transition: all 0.2s ease;
+}
+
+.anime-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 12px 12px 0px var(--accent);
+}
+
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}

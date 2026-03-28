@@ -1,0 +1,84 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "A clothing item in the store",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "category": { "type": "string", "enum": ["Men", "Women", "Accessories"] },
+        "sizes": { "type": "array", "items": { "type": "string" } },
+        "colors": { "type": "array", "items": { "type": "string" } },
+        "imageUrl": { "type": "string" },
+        "ratingCount": { "type": "integer" },
+        "flashSale": {
+          "type": "object",
+          "properties": {
+            "discountPercentage": { "type": "number" },
+            "expiresAt": { "type": "string", "format": "date-time" }
+          }
+        },
+        "relatedProductIds": { "type": "array", "items": { "type": "string" } }
+      },
+      "required": ["name", "price", "category", "imageUrl"]
+    },
+    "User": {
+      "title": "User",
+      "description": "A user of the application",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "customer"] }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Comment": {
+      "title": "Comment",
+      "description": "Customer feedback on a product",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "userId", "text"]
+    },
+    "Sale": {
+      "title": "Sale",
+      "description": "A completed purchase",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "totalAmount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "completed", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "totalAmount", "status"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of clothing products"
+    },
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles"
+    },
+    "/comments/{commentId}": {
+      "schema": "Comment",
+      "description": "Product comments"
+    },
+    "/sales/{saleId}": {
+      "schema": "Sale",
+      "description": "Sales records for monitoring"
+    }
+  }
+}
